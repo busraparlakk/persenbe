@@ -1,0 +1,138 @@
+@reference "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+/* Animasyonlar */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Glass morphism efekti */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply px-6 py-3 bg-gradient-to-r from-green-500 via-emerald-500 to-green-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:from-green-600 hover:via-emerald-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:from-blue-600 hover:via-cyan-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-danger {
+  @apply px-6 py-3 bg-gradient-to-r from-red-500 via-rose-500 to-red-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl hover:from-red-600 hover:via-rose-600 hover:to-red-700 transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-ghost {
+  @apply px-6 py-3 bg-slate-700/30 text-slate-100 font-semibold rounded-lg border border-slate-600/50 hover:bg-slate-700/50 hover:border-slate-500/70 transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-outline {
+  @apply px-6 py-3 bg-transparent text-slate-100 font-semibold rounded-lg border-2 border-slate-600/50 hover:bg-slate-700/30 hover:border-slate-500/70 transition-all duration-300 transform hover:scale-105 active:scale-95;
+}
+
+.btn-disabled {
+  @apply opacity-50 cursor-not-allowed hover:scale-100;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 border border-slate-600/50 rounded-lg bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300;
+}
+
+/* Card Styles */
+.card-glass {
+  @apply rounded-2xl p-6 border border-slate-600/40 hover:border-slate-500/60 transition-all duration-300 hover:shadow-lg;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
